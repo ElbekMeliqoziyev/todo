@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taskni O'chirish</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family:'Roboto',sans-serif;
+    background:#f5f5f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+.container {
+    background:#fff;
+    padding:30px 40px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    width:100%;
+    max-width:500px;
+    text-align:center;
+}
+h1 {
+    margin-bottom:20px;
+}
+p {
+    margin-bottom:30px;
+    font-size:16px;
+}
+button, .cancel-btn {
+    padding:12px 20px;
+    margin:0 10px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+button.delete {
+    background:#f44336;
+    color:#fff;
+}
+button.delete:hover {background:#d32f2f;}
+.cancel-btn {
+    background:#9E9E9E;
+    color:#fff;
+    text-decoration:none;
+    display:inline-block;
+    line-height:1.5;
+}
+.cancel-btn:hover {background:#757575;}
+form {display:inline-block;}
+</style>
+</head>
+<body>
+{% if message %}
+<p style="align-items: center;">{{}message}</p>
+{% endif %}
+
+{% if todo %}
+<div class="container">
+    <h1>Taskni O'chirish</h1>
+    <p>Haqiqatan ham ushbu taskni o'chirmoqchimisiz?</p>
+    
+    <form action="index.html" method="post"> {% csrf_token %}
+        <button type="submit" class="delete">Ha, o'chirish</button>
+        <a href="index.html" class="cancel-btn">Bekor qilish</a>
+    </form>
+</div>
+{% endif %}
+</body>
+</html>
