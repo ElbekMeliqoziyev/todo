@@ -20,21 +20,21 @@ button:hover {background:#1976D2;}
     <h1>Task Tafsiloti</h1>
     <div class="detail-group">
         <label>Title:</label>
-        <p>Do homework</p>
+        <p>{{todo.title}}</p>
     </div>
     <div class="detail-group">
         <label>Description:</label>
-        <p>Math homework for tomorrow.</p>
+        <p>{{todo.decs}}</p>
     </div>
     <div class="detail-group">
         <label>Status:</label>
-        <p>Pending</p>
+        <p>{{todo.status}}</p>
     </div>
     <div class="detail-group">
         <label>Yaratilgan sana:</label>
-        <p>2025-11-10</p>
+        <p>{{ t.created_at|date:"j-F, Y" }}</p>
     </div>
-    <button onclick="window.location.href='index.html'">Orqaga</button>
+    <button onclick="window.location.href='/'">Orqaga</button>
 </div>
 </body>
 </html>

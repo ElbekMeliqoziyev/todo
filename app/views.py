@@ -7,6 +7,11 @@ def home(request):
     d = {'todos':Data}
     return render(request,'index.html',context=d)
 
+def detail(request, id):
+
+    data = Todo.objects.get(id=id)
+    return render(request, 'detail.html', context={'todo':data})
+
 def add(request):
 
     if request.method == "POST":
@@ -32,7 +37,6 @@ def edit(request,id):
         data.decs = batafsil
         data.status = sta
         data.save()
-        
         return redirect('/')
     
     return render(request, 'edit.html', context={"t":data})

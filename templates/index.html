@@ -39,10 +39,10 @@ a.title-link:hover {text-decoration:underline;}
     {% for todo in todos %}
 
     <li>
-            <h2><a href="detail.html" class="title-link">{{todo.title}}</a></h2> <br>
+            <h2><a href="{% url 'detail' todo.id %}" class="title-link">{{todo.title}}</a></h2> <br>
             <p>{{todo.created_at | date:"d-m-Y"}}</p>
             <div class="actions">
-                <a href="/edit/{{i.id}}/ "><button class="edit">✏️</button></a>
+                <a href="{% url 'edit' todo.id %}"><button class="edit">✏️</button></a>
                 <a href="/delete/{{todo.id}}/ "><button class="delete">🗑️</button></a>
             </div>
         </li>
