@@ -29,7 +29,7 @@ a.title-link:hover {text-decoration:underline;}
 
     <div class="create"  style="margin-left: 300px;">
         
-        <a href="create.html"><button>Qo‘shish</button></a>
+        <a href="{% url 'add' %}"><button class="btn btn-primary" >Qo‘shish</button></a>
     </div>
 
     
@@ -42,7 +42,7 @@ a.title-link:hover {text-decoration:underline;}
             <h2><a href="detail.html" class="title-link">{{todo.title}}</a></h2> <br>
             <p>{{todo.created_at | date:"d-m-Y"}}</p>
             <div class="actions">
-                <button class="edit">✏️</button>
+                <a href="/edit/{{i.id}}/ "><button class="edit">✏️</button></a>
                 <a href="/delete/{{todo.id}}/ "><button class="delete">🗑️</button></a>
             </div>
         </li>

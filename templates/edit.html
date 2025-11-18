@@ -20,12 +20,12 @@ button:hover{background:#1976D2;}
 <body>
 <div class="container">
     <h1>Taskni Tahrirlash</h1>
-    <form>
-        <input type="text" placeholder="Title" value="Do homework">
-        <textarea rows="4">Math homework for tomorrow.</textarea>
-        <select>
-            <option value="Pending" selected>Pending</option>
-            <option value="Completed">Completed</option>
+    <form action="/edit/{{t.id}}/ " > {% csrf_token %}
+        <input type="text" name="title" placeholder="Title" value="{{t.title}}">
+        <textarea name="decs" rows="4">{{t.decs}}</textarea>
+        <select name="status">
+            <option value="Jarayonda" {% if t.status == "Jarayonda" %}selected{% endif %}>Jarayonda</option>
+            <option value="Completed" {% if t.status == "Completed" %}selected{% endif %}>Bajarilgan</option>
         </select>
         <button type="submit">Yangilash</button>
     </form>
