@@ -57,16 +57,15 @@ form {display:inline-block;}
 </head>
 <body>
 {% if message %}
-<p style="align-items: center;">{{}message}</p>
+<p style="align-items: center;">{{message}}</p>
 {% endif %}
 
 {% if todo %}
 <div class="container">
-    <h1>Taskni O'chirish</h1>
-    <p>Haqiqatan ham ushbu taskni o'chirmoqchimisiz?</p>
-    
-    <form action="index.html" method="post"> {% csrf_token %}
-        <button type="submit" class="delete">Ha, o'chirish</button>
+    <form action="/delete/{{todo.id}}/" method="post"> {% csrf_token %}
+        <h1>Taskni O'chirish</h1>
+        <p>{{todo.title}}ni haqiqatan ham ushbu taskni o'chirmoqchimisiz?</p>
+        <button type="submit" class="delete-btn " style="background-color: #d32f2f;" >Ha, o'chirish</button>
         <a href="index.html" class="cancel-btn">Bekor qilish</a>
     </form>
 </div>

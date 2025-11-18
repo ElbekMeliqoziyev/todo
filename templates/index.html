@@ -27,13 +27,9 @@ a.title-link:hover {text-decoration:underline;}
 <div class="container">
     <h1>Todo List</h1>
 
-    <div class="input-group">
+    <div class="create"  style="margin-left: 300px;">
         
-        <select>
-            <option value="Pending">Pending</option>
-            <option value="Completed">Completed</option>
-        </select>
-        <button>Qo‘shish</button>
+        <a href="create.html"><button>Qo‘shish</button></a>
     </div>
 
     
@@ -47,7 +43,7 @@ a.title-link:hover {text-decoration:underline;}
             <p>{{todo.created_at | date:"d-m-Y"}}</p>
             <div class="actions">
                 <button class="edit">✏️</button>
-                <button class="delete"><a href="delete.html">🗑️</a></button>
+                <a href="/delete/{{todo.id}}/ "><button class="delete">🗑️</button></a>
             </div>
         </li>
     {% endfor %}

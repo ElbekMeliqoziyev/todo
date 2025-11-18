@@ -20,12 +20,12 @@ button:hover{background:#45a049;}
 <body>
 <div class="container">
     <h1>Yangi Task Yaratish</h1>
-    <form>
-        <input type="text" placeholder="Title">
-        <textarea rows="4" placeholder="Description"></textarea>
-        <select>
-            <option value="Pending">Pending</option>
-            <option value="Completed">Completed</option>
+    <form action="/"  method="post"> {% csrf_token %}
+        <input type="text" name="title"  placeholder="Title">
+        <textarea name="desc" rows="4" placeholder="Description"></textarea>
+        <select name="status">
+            <option value="Pending">Jarayonda</option>
+            <option value="Completed">Bajarilmagan</option>
         </select>
         <button type="submit">Saqlash</button>
     </form>
